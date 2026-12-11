@@ -8,6 +8,8 @@ using Microsoft.OpenApi.Models;
 using Practica_web_api.Data;
 using Practica_web_api.Models;
 using Practica_web_api.Repositories;
+using Practica_web_api.Interfaces;
+using Practica_web_api.Services;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -33,6 +35,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddScoped<UsuarioRepository>(); //Usa el mismo objeto el cual creaste cuando alguien hace una petición
+builder.Services.AddScoped<IProveedorRepository, ProveedorRepository>();
+builder.Services.AddScoped<IProveedorService, ProveedorService>();
 
 // Autenticación: "los usuarios se identifican con un JWT"
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

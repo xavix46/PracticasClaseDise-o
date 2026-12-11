@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Practica_web_api.Data;
+using Practica_web_api.Interfaces;
 using Practica_web_api.Models;
 
 namespace Practica_web_api.Controllers
@@ -9,24 +9,21 @@ namespace Practica_web_api.Controllers
     [Route("api/[controller]")]
     public class ProveedoresController : ControllerBase
     {
-        private readonly UsuarioDbContext _context;
+        private readonly IProveedorService _service;
 
-        public ProveedoresController(UsuarioDbContext context)
+        public ProveedoresController(IProveedorService service)
         {
-            _context = context;
+            _service = service;
         }
 
         [HttpPost]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> CrearProveedor([FromBody] Proveedor proveedor)
         {
-            proveedor.Id = 0;
-
-            _context.Proveedores.Add(proveedor);
-            await _context.SaveChangesAsync();
+            var nuevoProveedor = await _service.CrearProveedorAsync(proveedor);
 
             return CreatedAtAction(nameof(CrearProveedor),
-                new { id = proveedor.Id }, proveedor);
+                new { id = nuevoProveedor.Id }, nuevoProveedor);
         }
     }
 }
